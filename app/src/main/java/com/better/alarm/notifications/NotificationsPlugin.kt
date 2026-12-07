@@ -44,13 +44,44 @@ class NotificationsPlugin(
     private val enclosingService: EnclosingService
 ) {
   fun show(alarm: PluginAlarmData, index: Int, startForeground: Boolean) {
-    // Trigger a notification that, when clicked, will show the alarm
-    // alert dialog. No need to check for fullscreen since this will always
-    // be launched from a user action.
     val notify = Intent(mContext, AlarmAlertFullScreen::class.java)
     notify.putExtra(Intents.EXTRA_ID, alarm.id)
+
+    val balOptions =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+          val opts = android.app.ActivityOptions.makeBasic()
+
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val dm = mContext.getSystemService(Context.DISPLAY_SERVICE) as? android.hardware.display.DisplayManager
+            val displays = dm?.displays ?: emptyArray()
+            val activeDisplay = displays.firstOrNull { it.displayId != android.view.Display.DEFAULT_DISPLAY && it.state != android.view.Display.STATE_OFF }
+                ?: displays.firstOrNull { it.state != android.view.Display.STATE_OFF }
+                ?: displays.firstOrNull { it.displayId != android.view.Display.DEFAULT_DISPLAY }
+
+            val targetDisplayId = activeDisplay?.displayId ?: android.view.Display.DEFAULT_DISPLAY
+            logger.debug { "Targeting display ID $targetDisplayId for AlarmAlertFullScreen (total displays: ${displays.size})" }
+            opts.launchDisplayId = targetDisplayId
+          }
+
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            opts.pendingIntentBackgroundActivityStartMode =
+                android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
+          } else if (Build.VERSION.SDK_INT >= 33) {
+            @Suppress("DEPRECATION")
+            opts.isPendingIntentBackgroundActivityLaunchAllowed = true
+          }
+          opts.toBundle()
+        } else {
+          null
+        }
+
     val pendingNotify =
-        PendingIntent.getActivity(mContext, alarm.id, notify, pendingIntentUpdateCurrentFlag())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && balOptions != null) {
+          PendingIntent.getActivity(mContext, alarm.id, notify, pendingIntentUpdateCurrentFlag(), balOptions)
+        } else {
+          PendingIntent.getActivity(mContext, alarm.id, notify, pendingIntentUpdateCurrentFlag())
+        }
+
     val pendingSnooze =
         PresentationToModelIntents.createPendingIntent(
             mContext, PresentationToModelIntents.ACTION_REQUEST_SNOOZE, alarm.id)
@@ -101,16 +132,8 @@ class NotificationsPlugin(
     }
 
     try {
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        val options = android.app.ActivityOptions.makeBasic()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-          options.pendingIntentBackgroundActivityStartMode =
-              android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
-        } else if (Build.VERSION.SDK_INT >= 33) {
-          @Suppress("DEPRECATION")
-          options.isPendingIntentBackgroundActivityLaunchAllowed = true
-        }
-        pendingNotify.send(mContext, 0, null, null, null, null, options.toBundle())
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && balOptions != null) {
+        pendingNotify.send(mContext, 0, null, null, null, null, balOptions)
       } else {
         pendingNotify.send()
       }
