@@ -6,7 +6,7 @@ buildscript {
 plugins {
   jacoco
   id("com.diffplug.spotless") version "6.23.2"
-  val kotlin = "2.2.10"
+  val kotlin = "2.5.0"
   kotlin("plugin.serialization") version kotlin apply false
 }
 
