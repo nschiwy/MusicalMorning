@@ -149,7 +149,7 @@ kotlin {
 dependencies {
   val coroutinesVersion = "1.7.3"
   val serializationVersion = "1.6.2"
-  implementation("ch.acra:acra-mail:5.12.0")
+  implementation("ch.acra:acra-mail:5.14.2")
   implementation("com.melnykov:floatingactionbutton:1.3.0")
   implementation("io.reactivex.rxjava2:rxjava:2.2.21")
   implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
