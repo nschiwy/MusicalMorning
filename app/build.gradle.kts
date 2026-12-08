@@ -157,7 +157,7 @@ dependencies {
   implementation("io.insert-koin:koin-android:3.5.3")
   implementation("androidx.fragment:fragment:1.6.2")
   implementation("androidx.activity:activity-ktx:1.8.2")
-  implementation("androidx.media:media:1.7.0")
+  implementation("androidx.media:media:1.8.0")
   // TODO remove this when we don't use it anymore
   implementation("androidx.preference:preference:1.2.1")
   // resolves duplicate class caused by androidx.preference:preference:1.2.0
