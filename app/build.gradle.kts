@@ -154,7 +154,7 @@ dependencies {
   implementation("io.reactivex.rxjava2:rxjava:2.2.21")
   implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-rx2:1.7.3")
-  implementation("io.insert-koin:koin-android:3.5.3")
+  implementation("io.insert-koin:koin-android:4.2.2")
   implementation("androidx.fragment:fragment:1.6.2")
   implementation("androidx.activity:activity-ktx:1.8.2")
   implementation("androidx.media:media:1.7.0")
