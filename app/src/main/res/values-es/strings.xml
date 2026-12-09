@@ -72,7 +72,7 @@
         <item>Normal</item>
         <item>Clásico</item>
     </string-array>
-    <string name="simple_alarm_clock">Despertador simple</string>
+    <string name="simple_alarm_clock">Musical Morning Alarm</string>
     <string-array name="snooze_duration_with_off_entries">
         <item>"está apagada"</item>
         <item>"5 minutos"</item>

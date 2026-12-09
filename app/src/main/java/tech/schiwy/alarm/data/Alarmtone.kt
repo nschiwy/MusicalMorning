@@ -1,0 +1,82 @@
+package tech.schiwy.alarm.data
+
+import android.provider.Settings
+import tech.schiwy.alarm.data.Alarmtone.Companion.defaultAlarmAlertUri
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+
+/** Creates a [String] in a format this is understood by [android.media.RingtoneManager]. */
+fun Alarmtone.ringtoneManagerUri(): String? {
+  return when (this) {
+    is Alarmtone.Silent -> null
+    // RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) ?
+    is Alarmtone.Default -> defaultAlarmAlertUri
+    is Alarmtone.SystemDefault -> defaultAlarmAlertUri
+    is Alarmtone.Sound -> uriString
+    is Alarmtone.Plexamp -> null
+  }
+}
+
+@Serializable
+sealed class Alarmtone {
+  @SerialName("Silent") @Serializable data object Silent : Alarmtone()
+
+  /** User has selected the same alarm as in the application settings. */
+  @SerialName("Default") @Serializable data object Default : Alarmtone()
+
+  /** The ringtone is a SystemDefault ringtone. */
+  @SerialName("SystemDefault") @Serializable data object SystemDefault : Alarmtone()
+
+  @SerialName("Sound") @Serializable data class Sound(val uriString: String) : Alarmtone()
+
+  @SerialName("Plexamp")
+  @Serializable
+  data class Plexamp(
+      val playlist: String,
+      val playlistUri: String? = null,
+  ) : Alarmtone()
+
+  fun asString(): String {
+    return when (this) {
+      is Silent -> "Silent"
+      is Default -> "Default"
+      is SystemDefault -> "SystemDefault"
+      is Sound -> uriString
+      is Plexamp ->
+          if (playlistUri != null) "Plexamp:$playlist|$playlistUri" else "Plexamp:$playlist"
+    }
+  }
+
+  companion object {
+    val defaultAlarmAlertUri =
+        Settings.System.DEFAULT_ALARM_ALERT_URI?.toString() ?: "DEFAULT_ALARM_ALERT_URI_IN_TEST"
+
+    fun fromString(string: String): Alarmtone {
+      return when {
+        string == "Silent" -> Silent
+        string == "Default" -> Default
+        string == "SystemDefault" -> SystemDefault
+        string.startsWith("Plexamp:") -> {
+          val payload = string.removePrefix("Plexamp:")
+          if (payload.contains("|")) {
+            val parts = payload.split("|", limit = 2)
+            Plexamp(parts[0], parts[1])
+          } else {
+            Plexamp(payload)
+          }
+        }
+        else -> Sound(string)
+      }
+    }
+
+    /** For migration from ContentProvider table */
+    fun migrateFromString(string: String?): Alarmtone {
+      return when (string) {
+        null -> Silent
+        "" -> Default
+        defaultAlarmAlertUri -> Default
+        else -> fromString(string)
+      }
+    }
+  }
+}

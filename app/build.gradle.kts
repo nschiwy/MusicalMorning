@@ -81,16 +81,16 @@ val acraEmail =
 android {
   compileSdk = 35
   defaultConfig {
-    versionCode = 31610
-    versionName = "4.1.5"
+    versionCode = 31611
+    versionName = "4.2.1"
     applicationId = "tech.schiwy.alarm"
     minSdk = 21
     targetSdk = 35
-    testApplicationId = "com.better.alarm.test"
+    testApplicationId = "tech.schiwy.alarm.test"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
-  namespace = "com.better.alarm"
-  testNamespace = "com.better.alarm.debug"
+  namespace = "tech.schiwy.alarm"
+  testNamespace = "tech.schiwy.alarm.debug"
 
   buildFeatures { buildConfig = true }
 
@@ -188,3 +188,4 @@ dependencies {
   androidTestImplementation("androidx.test:rules:$androidxTest")
   androidTestImplementation("androidx.test.ext:junit:1.2.1")
 }
+
