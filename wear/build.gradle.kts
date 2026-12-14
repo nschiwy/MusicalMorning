@@ -52,7 +52,7 @@ dependencies {
   implementation("androidx.activity:activity-compose:1.8.2")
   implementation("androidx.compose.ui:ui:1.6.2")
   implementation("androidx.compose.ui:ui-tooling-preview:1.6.2")
-  implementation("androidx.compose.material:material-icons-core:1.6.2")
+  implementation("androidx.compose.material:material-icons-core:1.7.8")
   implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.6.2")
 
   debugImplementation("androidx.compose.ui:ui-tooling:1.6.2")
