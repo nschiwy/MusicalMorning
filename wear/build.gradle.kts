@@ -1,6 +1,6 @@
 plugins {
   id("com.android.application")
-  id("org.jetbrains.kotlin.plugin.compose") version "2.0.0"
+  id("org.jetbrains.kotlin.plugin.compose") version "2.5.0"
 }
 
 android {
