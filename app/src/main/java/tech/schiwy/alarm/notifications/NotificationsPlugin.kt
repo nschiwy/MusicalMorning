@@ -98,7 +98,7 @@ class NotificationsPlugin(
           priority = NotificationCompat.PRIORITY_HIGH
           setCategory(NotificationCompat.CATEGORY_ALARM)
           setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
-          setLocalOnly(true)
+          setLocalOnly(false)
           // setFullScreenIntent to show the user AlarmAlert dialog at the same time
           // when the Notification Bar was created.
           setFullScreenIntent(pendingNotify, true)
@@ -129,21 +129,6 @@ class NotificationsPlugin(
     } else {
       logger.debug { "nm.notify() for ${alarm.id}" }
       nm.notify(index + OFFSET, notification)
-    }
-
-    try {
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && balOptions != null) {
-        pendingNotify.send(mContext, 0, null, null, null, null, balOptions)
-      } else {
-        pendingNotify.send()
-      }
-    } catch (e: Exception) {
-      logger.debug { "Failed to launch AlarmAlertFullScreen via PendingIntent: $e, falling back to startActivity" }
-      try {
-        mContext.startActivity(notify.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-      } catch (e2: Exception) {
-        logger.error { "Failed to launch AlarmAlertFullScreen: $e2" }
-      }
     }
   }
 

@@ -161,15 +161,13 @@ class AlertService(
           is Event.AlarmEvent -> true
           is Event.PrealarmEvent -> true
           else -> {
-            check(!BuildConfig.DEBUG) {
-              "First event must be AlarmEvent or PrealarmEvent, but was $event"
-            }
+            log.warning { "First event must be AlarmEvent or PrealarmEvent, but was $event" }
             false
           }
         }
       }
       disposable.isDisposed -> {
-        check(!BuildConfig.DEBUG) { "Already disposed!" }
+        log.warning { "AlertService is disposed, ignoring event $event" }
         false
       }
       else -> true

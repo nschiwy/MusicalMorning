@@ -1,0 +1,8 @@
+tech.schiwy.alarm.wear-pngs-0 /home/nick/StudioProjects/AlarmClock/wear/build/generated/res/pngs/debug
+tech.schiwy.alarm.wear-updated_navigation_xml-1 /home/nick/StudioProjects/AlarmClock/wear/build/generated/updated_navigation_xml/debug
+tech.schiwy.alarm.wear-packageDebugResources-2 /home/nick/StudioProjects/AlarmClock/wear/build/intermediates/incremental/debug/packageDebugResources/merged.dir
+tech.schiwy.alarm.wear-packageDebugResources-3 /home/nick/StudioProjects/AlarmClock/wear/build/intermediates/incremental/debug/packageDebugResources/stripped.dir
+tech.schiwy.alarm.wear-debug-4 /home/nick/StudioProjects/AlarmClock/wear/build/intermediates/merged_res/debug/mergeDebugResources
+tech.schiwy.alarm.wear-debug-5 /home/nick/StudioProjects/AlarmClock/wear/src/debug/res
+tech.schiwy.alarm.wear-main-6 /home/nick/StudioProjects/AlarmClock/wear/src/main/res
+gradleHome-0 /home/nick/.gradle

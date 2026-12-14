@@ -1,0 +1,203 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="tech.schiwy.alarm.debug"
+4    android:versionCode="31620"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+7-->INJECTED
+8        android:minSdkVersion="25"
+8-->INJECTED
+9        android:targetSdkVersion="35" />
+9-->INJECTED
+10
+11    <uses-feature android:name="android.hardware.type.watch" />
+11-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:4:5-64
+11-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:4:19-61
+12
+13    <uses-permission android:name="android.permission.WAKE_LOCK" />
+13-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:6:5-68
+13-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:6:22-65
+14    <uses-permission android:name="android.permission.VIBRATE" />
+14-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:7:5-66
+14-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:7:22-63
+15    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+15-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:8:5-77
+15-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:8:22-74
+16
+17    <permission
+17-->[androidx.core:core:1.12.0] /home/nick/.gradle/caches/9.6.0/transforms/5c3d54b6a0c3a3bedd2124d0d97e30d3/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
+18        android:name="tech.schiwy.alarm.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+18-->[androidx.core:core:1.12.0] /home/nick/.gradle/caches/9.6.0/transforms/5c3d54b6a0c3a3bedd2124d0d97e30d3/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
+19        android:protectionLevel="signature" />
+19-->[androidx.core:core:1.12.0] /home/nick/.gradle/caches/9.6.0/transforms/5c3d54b6a0c3a3bedd2124d0d97e30d3/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
+20
+21    <uses-permission android:name="tech.schiwy.alarm.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+21-->[androidx.core:core:1.12.0] /home/nick/.gradle/caches/9.6.0/transforms/5c3d54b6a0c3a3bedd2124d0d97e30d3/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
+21-->[androidx.core:core:1.12.0] /home/nick/.gradle/caches/9.6.0/transforms/5c3d54b6a0c3a3bedd2124d0d97e30d3/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
+22
+23    <application
+23-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:10:5-43:19
+24        android:allowBackup="true"
+24-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:11:9-35
+25        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+25-->[androidx.core:core:1.12.0] /home/nick/.gradle/caches/9.6.0/transforms/5c3d54b6a0c3a3bedd2124d0d97e30d3/transformed/core-1.12.0/AndroidManifest.xml:28:18-86
+26        android:debuggable="true"
+27        android:extractNativeLibs="false"
+27-->INJECTED
+28        android:icon="@android:drawable/ic_lock_idle_alarm"
+28-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:12:9-60
+29        android:label="@string/simple_alarm_clock"
+29-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:13:9-51
+30        android:supportsRtl="true"
+30-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:14:9-35
+31        android:theme="@android:style/Theme.DeviceDefault" >
+31-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:15:9-59
+32        <meta-data
+32-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:17:9-19:37
+33            android:name="com.google.android.wearable.standalone"
+33-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:18:13-66
+34            android:value="false" />
+34-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:19:13-34
+35
+36        <!-- Watch full-screen alert when alarm fires -->
+37        <activity
+37-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:22:9-28:39
+38            android:name="tech.schiwy.alarm.wear.WatchAlertActivity"
+38-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:23:13-47
+39            android:exported="true"
+39-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:24:13-36
+40            android:launchMode="singleInstance"
+40-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:25:13-48
+41            android:showWhenLocked="true"
+41-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:26:13-42
+42            android:taskAffinity=""
+42-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:28:13-36
+43            android:turnScreenOn="true" />
+43-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:27:13-40
+44
+45        <!-- Listener service to receive alarm triggers/dismissals from phone -->
+46        <service
+46-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:31:9-42:19
+47            android:name="tech.schiwy.alarm.wear.WatchAlarmListenerService"
+47-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:32:13-54
+48            android:exported="true" >
+48-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:33:13-36
+49            <intent-filter>
+49-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:34:13-41:29
+50                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+50-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:35:17-87
+50-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:35:25-84
+51                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+51-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:36:17-91
+51-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:36:25-88
+52
+53                <data
+53-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:37:17-40:45
+54                    android:host="*"
+54-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:38:21-37
+55                    android:pathPrefix="/"
+55-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:39:21-43
+56                    android:scheme="wear" />
+56-->/home/nick/StudioProjects/AlarmClock/wear/src/main/AndroidManifest.xml:40:21-42
+57            </intent-filter>
+58        </service>
+59
+60        <uses-library
+60-->[androidx.wear:wear:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/628b4fe93e4c351139097f524cb41dc0/transformed/wear-1.3.0/AndroidManifest.xml:23:9-25:40
+61            android:name="com.google.android.wearable"
+61-->[androidx.wear:wear:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/628b4fe93e4c351139097f524cb41dc0/transformed/wear-1.3.0/AndroidManifest.xml:24:13-55
+62            android:required="false" />
+62-->[androidx.wear:wear:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/628b4fe93e4c351139097f524cb41dc0/transformed/wear-1.3.0/AndroidManifest.xml:25:13-37
+63
+64        <activity
+64-->[com.google.android.gms:play-services-base:18.5.0] /home/nick/.gradle/caches/9.6.0/transforms/3b3bf22672f90bea306a97f2908a92aa/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+65            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+65-->[com.google.android.gms:play-services-base:18.5.0] /home/nick/.gradle/caches/9.6.0/transforms/3b3bf22672f90bea306a97f2908a92aa/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+66            android:exported="false"
+66-->[com.google.android.gms:play-services-base:18.5.0] /home/nick/.gradle/caches/9.6.0/transforms/3b3bf22672f90bea306a97f2908a92aa/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+67            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+67-->[com.google.android.gms:play-services-base:18.5.0] /home/nick/.gradle/caches/9.6.0/transforms/3b3bf22672f90bea306a97f2908a92aa/transformed/jetified-play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+68
+69        <meta-data
+69-->[com.google.android.gms:play-services-basement:18.4.0] /home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+70            android:name="com.google.android.gms.version"
+70-->[com.google.android.gms:play-services-basement:18.4.0] /home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+71            android:value="@integer/google_play_services_version" />
+71-->[com.google.android.gms:play-services-basement:18.4.0] /home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+72
+73        <provider
+73-->[androidx.emoji2:emoji2:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/f264dac91dcb787d197556cd36916fa8/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+74            android:name="androidx.startup.InitializationProvider"
+74-->[androidx.emoji2:emoji2:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/f264dac91dcb787d197556cd36916fa8/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:25:13-67
+75            android:authorities="tech.schiwy.alarm.debug.androidx-startup"
+75-->[androidx.emoji2:emoji2:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/f264dac91dcb787d197556cd36916fa8/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:26:13-68
+76            android:exported="false" >
+76-->[androidx.emoji2:emoji2:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/f264dac91dcb787d197556cd36916fa8/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:27:13-37
+77            <meta-data
+77-->[androidx.emoji2:emoji2:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/f264dac91dcb787d197556cd36916fa8/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+78                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+78-->[androidx.emoji2:emoji2:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/f264dac91dcb787d197556cd36916fa8/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:30:17-75
+79                android:value="androidx.startup" />
+79-->[androidx.emoji2:emoji2:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/f264dac91dcb787d197556cd36916fa8/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:31:17-49
+80            <meta-data
+80-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/nick/.gradle/caches/9.6.0/transforms/f3f32248d6875f61597abffa43886591/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+81                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+81-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/nick/.gradle/caches/9.6.0/transforms/f3f32248d6875f61597abffa43886591/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+82                android:value="androidx.startup" />
+82-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/nick/.gradle/caches/9.6.0/transforms/f3f32248d6875f61597abffa43886591/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+83            <meta-data
+83-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:29:13-31:52
+84                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+84-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:30:17-85
+85                android:value="androidx.startup" />
+85-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:31:17-49
+86        </provider>
+87
+88        <activity
+88-->[androidx.compose.ui:ui-tooling-android:1.6.2] /home/nick/.gradle/caches/9.6.0/transforms/4add0bec1f74b29d594758d8b2fb436e/transformed/jetified-ui-tooling-release/AndroidManifest.xml:23:9-25:39
+89            android:name="androidx.compose.ui.tooling.PreviewActivity"
+89-->[androidx.compose.ui:ui-tooling-android:1.6.2] /home/nick/.gradle/caches/9.6.0/transforms/4add0bec1f74b29d594758d8b2fb436e/transformed/jetified-ui-tooling-release/AndroidManifest.xml:24:13-71
+90            android:exported="true" />
+90-->[androidx.compose.ui:ui-tooling-android:1.6.2] /home/nick/.gradle/caches/9.6.0/transforms/4add0bec1f74b29d594758d8b2fb436e/transformed/jetified-ui-tooling-release/AndroidManifest.xml:25:13-36
+91
+92        <receiver
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:34:9-52:20
+93            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:35:13-76
+94            android:directBootAware="false"
+94-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:36:13-44
+95            android:enabled="true"
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:37:13-35
+96            android:exported="true"
+96-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:38:13-36
+97            android:permission="android.permission.DUMP" >
+97-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:39:13-57
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:40:13-42:29
+99                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:17-91
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:41:25-88
+100            </intent-filter>
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:43:13-45:29
+102                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:17-85
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:44:25-82
+103            </intent-filter>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:46:13-48:29
+105                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:17-88
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:47:25-85
+106            </intent-filter>
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:49:13-51:29
+108                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:17-95
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] /home/nick/.gradle/caches/9.6.0/transforms/b55b0b57ff8d11b4070f6892714cdf2e/transformed/jetified-profileinstaller-1.3.0/AndroidManifest.xml:50:25-92
+109            </intent-filter>
+110        </receiver>
+111    </application>
+112
+113</manifest>

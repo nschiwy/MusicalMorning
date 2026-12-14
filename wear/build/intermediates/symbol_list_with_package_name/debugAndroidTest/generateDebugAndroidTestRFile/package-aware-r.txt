@@ -1,0 +1,1 @@
+tech.schiwy.alarm.wear.test

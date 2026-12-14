@@ -59,26 +59,33 @@ class PlexampController(
             }
           }
 
+      val options = android.app.ActivityOptions.makeBasic()
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+          options.pendingIntentBackgroundActivityStartMode =
+              android.app.ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED
+        } else if (android.os.Build.VERSION.SDK_INT >= 33) {
+          @Suppress("DEPRECATION")
+          options.isPendingIntentBackgroundActivityLaunchAllowed = true
+        }
+      }
+
+      val pendingIntent =
+          PendingIntent.getActivity(
+              context,
+              0,
+              intent,
+              PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+          )
       try {
-        context.startActivity(intent)
-      } catch (e: Exception) {
-        log.debug { "Direct startActivity failed, using PendingIntent: $e" }
-        val pendingIntent =
-            PendingIntent.getActivity(
-                context,
-                0,
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
-            )
-        val options = android.app.ActivityOptions.makeBasic()
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-          if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            options.setPendingIntentBackgroundActivityLaunchAllowed(true)
-          }
           pendingIntent.send(context, 0, null, null, null, null, options.toBundle())
         } else {
           pendingIntent.send()
         }
+      } catch (e: Exception) {
+        log.debug { "PendingIntent send failed, using startActivity: $e" }
+        context.startActivity(intent)
       }
       true
     } catch (e: Exception) {

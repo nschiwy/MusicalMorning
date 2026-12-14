@@ -1,0 +1,5 @@
+int string alarm_ringing 0x0
+int string app_name 0x0
+int string dismiss 0x0
+int string simple_alarm_clock 0x0
+int string snooze 0x0

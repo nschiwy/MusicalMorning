@@ -1,0 +1,6 @@
+tech.schiwy.alarm.wear
+string alarm_ringing
+string app_name
+string dismiss
+string simple_alarm_clock
+string snooze

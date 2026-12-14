@@ -1,10 +1,10 @@
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 
-# Simple alarm clock
-Simple Alarm Clock is an alarm clock for Android smartphones and tablets that brings pure alarm experience to you by combining powerful features and clean interface.
-The interface of our Alarm clock is designed to be simple, intuitive and efficient. By removing what is not essential, we make access to everything you need even easier.
+# Musical Morning Alarm
+Musical Morning is an alarm clock for Android smartphones and tablets that brings pure alarm experience to you by combining powerful features and clean interface.
 
-This version of the app (nschiwy fork) was created for the developer's personal use but in order to contribute to the open-source project will be committed back to Github. 
+
+This version of the app (branched from [Simple Alarm Clock](https://github.com/yuriykulikov/AlarmClock)) was created for the developer's personal use but in order to contribute to the open-source project will be committed back to Github. 
 In particular, this version was created to allow the use of Plexamp playlists as a source of a "ringtone" - I will update this over time to make it slightly more user-friendly.
 Please note that this version of the app is partially using AI-generated code.
 

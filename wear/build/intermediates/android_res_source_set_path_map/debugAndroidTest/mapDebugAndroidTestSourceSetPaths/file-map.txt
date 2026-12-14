@@ -1,0 +1,5 @@
+tech.schiwy.alarm.wear.test.wear-updated_navigation_xml-0 /home/nick/StudioProjects/AlarmClock/wear/build/generated/updated_navigation_xml/debugAndroidTest
+tech.schiwy.alarm.wear.test.wear-packageDebugAndroidTestResources-1 /home/nick/StudioProjects/AlarmClock/wear/build/intermediates/incremental/debugAndroidTest/packageDebugAndroidTestResources/merged.dir
+tech.schiwy.alarm.wear.test.wear-packageDebugAndroidTestResources-2 /home/nick/StudioProjects/AlarmClock/wear/build/intermediates/incremental/debugAndroidTest/packageDebugAndroidTestResources/stripped.dir
+tech.schiwy.alarm.wear.test.wear-debugAndroidTest-3 /home/nick/StudioProjects/AlarmClock/wear/build/intermediates/merged_res/debugAndroidTest/mergeDebugAndroidTestResources
+gradleHome-0 /home/nick/.gradle

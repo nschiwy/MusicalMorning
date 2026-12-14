@@ -113,6 +113,31 @@
         <receiver
             android:name=".receivers.TestReceiver"
             android:exported="false" />
+
+        <!-- Listener service to receive snooze/dismiss requests from Wear OS watch -->
+        <service
+            android:name=".receivers.PhoneWearableListenerService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+                <action android:name="com.google.android.gms.wearable.MESSAGE_RECEIVED" />
+                <data
+                    android:host="*"
+                    android:pathPrefix="/"
+                    android:scheme="wear" />
+            </intent-filter>
+        </service>
+        <!-- FileProvider for exporting bug reports -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_provider_paths" />
+        </provider>
+
         <!-- Persistence -->
         <provider
             android:name=".data.contentprovider.AlarmProvider"
