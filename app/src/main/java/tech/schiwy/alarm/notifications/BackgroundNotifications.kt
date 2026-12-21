@@ -152,6 +152,7 @@ class BackgroundNotifications(
       val notification =
           mContext.notificationBuilder(CHANNEL_ID) {
             setAutoCancel(true)
+            priority = androidx.core.app.NotificationCompat.PRIORITY_LOW
             addAction(
                 R.drawable.ic_action_dismiss,
                 when {

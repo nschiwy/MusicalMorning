@@ -4,6 +4,7 @@ import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.content.res.Resources
 import android.os.Build
 import android.os.Vibrator
@@ -189,14 +190,28 @@ class AlertServiceWrapper : Service() {
                                   setSmallIcon(R.drawable.stat_notify_alarm)
                                   setOngoing(true)
                                 }
-                            this@AlertServiceWrapper.startForeground(42, notification)
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                              this@AlertServiceWrapper.startForeground(
+                                  42,
+                                  notification,
+                                  ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+                            } else {
+                              this@AlertServiceWrapper.startForeground(42, notification)
+                            }
                           }
                           this@AlertServiceWrapper.stopSelf()
                         }
 
                         override fun startForeground(id: Int, notification: Notification) {
                           logger("SERVICE").debug { "startForeground!!! $id, $notification" }
-                          this@AlertServiceWrapper.startForeground(id, notification)
+                          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                            this@AlertServiceWrapper.startForeground(
+                                id,
+                                notification,
+                                ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+                          } else {
+                            this@AlertServiceWrapper.startForeground(id, notification)
+                          }
                         }
 
                         override fun stopSelf() {

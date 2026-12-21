@@ -10,9 +10,8 @@ import tech.schiwy.alarm.BuildConfig
 import tech.schiwy.alarm.R
 import tech.schiwy.alarm.platform.oreo
 
-const val CHANNEL_ID_HIGH_PRIO = "${BuildConfig.APPLICATION_ID}.NotificationsPlugin"
+const val CHANNEL_ID_HIGH_PRIO = "${BuildConfig.APPLICATION_ID}.NotificationsPlugin.v2"
 const val CHANNEL_ID = "${BuildConfig.APPLICATION_ID}.BackgroundNotifications"
-const val CHANNEL_RESERVED = "${BuildConfig.APPLICATION_ID}.AlertServiceWrapper"
 
 fun Context.notificationBuilder(
     channelId: String,
@@ -31,27 +30,33 @@ fun Context.notificationBuilder(
 
 fun Context.createNotificationChannels() {
   oreo {
-    // Register the channel with the system; you can't change the importance
-    // or other notification behaviors after this
     getSystemService(NotificationManager::class.java)?.run {
+      // Clean up legacy and duplicate channels from System Settings
+      deleteNotificationChannel("${BuildConfig.APPLICATION_ID}.NotificationsPlugin")
+      deleteNotificationChannel("${BuildConfig.APPLICATION_ID}.AlertServiceWrapper")
+
+      val alarmAudioAttributes = android.media.AudioAttributes.Builder()
+          .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+          .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+          .build()
+
       createNotificationChannel(
           NotificationChannel(
                   CHANNEL_ID,
                   getString(R.string.notification_channel_default_prio),
-                  NotificationManager.IMPORTANCE_DEFAULT)
-              .apply { setSound(null, null) })
+                  NotificationManager.IMPORTANCE_LOW)
+              .apply { setSound(null, alarmAudioAttributes) })
+
       createNotificationChannel(
           NotificationChannel(
                   CHANNEL_ID_HIGH_PRIO,
                   getString(R.string.notification_channel_high_prio),
                   NotificationManager.IMPORTANCE_HIGH)
-              .apply { setSound(null, null) })
-      createNotificationChannel(
-          NotificationChannel(
-                  CHANNEL_RESERVED,
-                  getString(R.string.notification_channel_low_prio),
-                  NotificationManager.IMPORTANCE_LOW)
-              .apply { setSound(null, null) })
+              .apply {
+                setSound(null, alarmAudioAttributes)
+                setBypassDnd(true)
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+              })
     }
   }
 }

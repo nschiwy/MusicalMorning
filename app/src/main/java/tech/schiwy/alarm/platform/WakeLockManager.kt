@@ -35,6 +35,12 @@ class WakeLockManager(private val log: Logger, val pm: PowerManager) : Wakelocks
       pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SimpleAlarmClock:AlertServiceWrapper")
   private val transitionWakelock =
       pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SimpleAlarmClock:AlertServicePusher")
+  @Suppress("DEPRECATION")
+  private val alarmScreenWakeLock =
+      pm.newWakeLock(
+              PowerManager.SCREEN_BRIGHT_WAKE_LOCK or PowerManager.ACQUIRE_CAUSES_WAKEUP,
+              "SimpleAlarmClock:AlarmModel")
+          .apply { setReferenceCounted(false) }
 
   override fun acquireServiceLock() {
     log.debug { "Acquired service wakelock" }
@@ -45,6 +51,20 @@ class WakeLockManager(private val log: Logger, val pm: PowerManager) : Wakelocks
     if (serviceWakelock.isHeld) {
       log.debug { "Released service wakelock" }
       serviceWakelock.release()
+    }
+  }
+
+  override fun acquireAlarmScreenWakeLock() {
+    if (!alarmScreenWakeLock.isHeld) {
+      log.debug { "Acquired alarm screen wakelock" }
+      alarmScreenWakeLock.acquire()
+    }
+  }
+
+  override fun releaseAlarmScreenWakeLock() {
+    if (alarmScreenWakeLock.isHeld) {
+      log.debug { "Released alarm screen wakelock" }
+      alarmScreenWakeLock.release()
     }
   }
 

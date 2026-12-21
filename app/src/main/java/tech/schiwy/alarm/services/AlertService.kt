@@ -101,6 +101,8 @@ class AlertService(
 
   private val activeAlarms = BehaviorSubject.createDefault(mapOf<Int, Type>())
   private var nowShowing = emptyList<Int>()
+  private var nowShowingAlarmIds = emptySet<Int>()
+  private var alarmScreenWakeLockHeld = false
 
   init {
     wakelocks.acquireServiceLock()
@@ -110,15 +112,21 @@ class AlertService(
         .subscribeIn(disposable) { active ->
           if (active.isNotEmpty()) {
             log.debug { "activeAlarms: $active" }
+            if (!alarmScreenWakeLockHeld) {
+              wakelocks.acquireAlarmScreenWakeLock()
+              alarmScreenWakeLockHeld = true
+            }
             playSound(active)
             showNotifications(active)
           } else {
             log.debug { "no alarms anymore, stopSelf()" }
+            releaseAlarmScreenWakeLockIfHeld()
             soundAlarmDisposable.dispose()
             wantedVolume.onNext(TargetVolume.MUTED)
             nowShowing
                 .filter { !isOreo() || it != 0 } // not the foreground notification
                 .forEach { notifications.cancel(it) }
+            nowShowingAlarmIds = emptySet()
             enclosing.stopSelf()
             disposable.dispose()
           }
@@ -127,7 +135,15 @@ class AlertService(
 
   fun onDestroy() {
     log.debug { "onDestroy" }
+    releaseAlarmScreenWakeLockIfHeld()
     wakelocks.releaseServiceLock()
+  }
+
+  private fun releaseAlarmScreenWakeLockIfHeld() {
+    if (alarmScreenWakeLockHeld) {
+      wakelocks.releaseAlarmScreenWakeLock()
+      alarmScreenWakeLockHeld = false
+    }
   }
 
   fun onStartCommand(event: Event): Boolean {
@@ -199,14 +215,18 @@ class AlertService(
     // correct notification.
     toShow.forEachIndexed { index, alarmData ->
       val startForeground = nowShowing.isEmpty() && index == 0
-      log.debug { "notifications.show(${alarmData}, $index, $startForeground)" }
-      notifications.show(alarmData, index, startForeground)
+      val launchActivity = alarmData.id !in nowShowingAlarmIds
+      log.debug {
+        "notifications.show(${alarmData}, $index, $startForeground, $launchActivity)"
+      }
+      notifications.show(alarmData, index, startForeground, launchActivity)
     }
 
     // cancel what we don't need anymore
     nowShowing.drop(toShow.size).forEach { notifications.cancel(it) }
 
     nowShowing = List(toShow.size) { index -> index }
+    nowShowingAlarmIds = toShow.map { it.id }.toSet()
   }
 
   private fun playSound(active: Map<Int, Type>) {

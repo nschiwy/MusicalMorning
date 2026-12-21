@@ -24,6 +24,11 @@ class PlayerWrapper(
 
   private var player: MediaPlayer? =
       MediaPlayer().apply {
+        setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(USAGE_ALARM)
+                .setContentType(CONTENT_TYPE_SONIFICATION)
+                .build())
         setOnErrorListener { mp, _, _ ->
           log.e("Error occurred while playing audio.")
           mp.stop()
@@ -35,7 +40,6 @@ class PlayerWrapper(
 
   override fun startAlarm() {
     player?.runCatching {
-      setAudioUsageL()
       isLooping = true
       prepare()
       when {
@@ -44,15 +48,6 @@ class PlayerWrapper(
       }
       start()
     }
-  }
-
-  /** https://github.com/yuriykulikov/AlarmClock/issues/538 */
-  private fun MediaPlayer.setAudioUsageL() {
-    setAudioAttributes(
-        AudioAttributes.Builder()
-            .setUsage(USAGE_ALARM)
-            .setContentType(CONTENT_TYPE_SONIFICATION)
-            .build())
   }
 
   @RequiresApi(Build.VERSION_CODES.M)
@@ -68,7 +63,11 @@ class PlayerWrapper(
         .getSystemService(AudioManager::class.java)
         .requestAudioFocus(
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-                .setAudioAttributes(AudioAttributes.Builder().setUsage(USAGE_ALARM).build())
+                .setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(USAGE_ALARM)
+                        .setContentType(CONTENT_TYPE_SONIFICATION)
+                        .build())
                 .build())
   }
 
@@ -98,6 +97,11 @@ class PlayerWrapper(
 
   override fun reset() {
     player?.reset()
+    player?.setAudioAttributes(
+        AudioAttributes.Builder()
+            .setUsage(USAGE_ALARM)
+            .setContentType(CONTENT_TYPE_SONIFICATION)
+            .build())
   }
 
   private fun Float.squared() = this * this

@@ -75,6 +75,7 @@ object NotificationSettings {
     val context = this
     oreo {
       val notifications = getSystemService(NotificationManager::class.java)
+      val highPrioChannel = notifications.getNotificationChannel(CHANNEL_ID_HIGH_PRIO)
       when {
         !NotificationManagerCompat.from(context).areNotificationsEnabled() -> {
           showOkButtonDialog(
@@ -91,8 +92,9 @@ object NotificationSettings {
               function = { context.openFullScreenIntentSettings() },
           )
         }
-        notifications.getNotificationChannel(CHANNEL_ID_HIGH_PRIO).importance <
-            NotificationManager.IMPORTANCE_HIGH -> {
+        highPrioChannel != null &&
+            (highPrioChannel.importance < NotificationManager.IMPORTANCE_HIGH ||
+                !highPrioChannel.canBypassDnd()) -> {
           showOkButtonDialog(
               title = R.string.alert_notifications_title,
               message = R.string.alert_notifications_high_prio_text,

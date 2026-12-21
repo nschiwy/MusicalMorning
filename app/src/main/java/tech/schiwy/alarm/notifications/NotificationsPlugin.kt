@@ -43,25 +43,19 @@ class NotificationsPlugin(
     private val nm: NotificationManager,
     private val enclosingService: EnclosingService
 ) {
-  fun show(alarm: PluginAlarmData, index: Int, startForeground: Boolean) {
-    val notify = Intent(mContext, AlarmAlertFullScreen::class.java)
-    notify.putExtra(Intents.EXTRA_ID, alarm.id)
+  fun show(
+      alarm: PluginAlarmData,
+      index: Int,
+      startForeground: Boolean,
+      launchActivity: Boolean
+  ) {
+    val notify = Intent(mContext, AlarmAlertFullScreen::class.java).apply {
+      putExtra(Intents.EXTRA_ID, alarm.id)
+    }
 
-    val balOptions =
+    val creatorOptions =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
           val opts = android.app.ActivityOptions.makeBasic()
-
-          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val dm = mContext.getSystemService(Context.DISPLAY_SERVICE) as? android.hardware.display.DisplayManager
-            val displays = dm?.displays ?: emptyArray()
-            val activeDisplay = displays.firstOrNull { it.displayId != android.view.Display.DEFAULT_DISPLAY && it.state != android.view.Display.STATE_OFF }
-                ?: displays.firstOrNull { it.state != android.view.Display.STATE_OFF }
-                ?: displays.firstOrNull { it.displayId != android.view.Display.DEFAULT_DISPLAY }
-
-            val targetDisplayId = activeDisplay?.displayId ?: android.view.Display.DEFAULT_DISPLAY
-            logger.debug { "Targeting display ID $targetDisplayId for AlarmAlertFullScreen (total displays: ${displays.size})" }
-            opts.launchDisplayId = targetDisplayId
-          }
 
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             opts.pendingIntentCreatorBackgroundActivityStartMode =
@@ -76,8 +70,8 @@ class NotificationsPlugin(
         }
 
     val pendingNotify =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && balOptions != null) {
-          PendingIntent.getActivity(mContext, alarm.id, notify, pendingIntentUpdateCurrentFlag(), balOptions)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && creatorOptions != null) {
+          PendingIntent.getActivity(mContext, alarm.id, notify, pendingIntentUpdateCurrentFlag(), creatorOptions)
         } else {
           PendingIntent.getActivity(mContext, alarm.id, notify, pendingIntentUpdateCurrentFlag())
         }
@@ -95,7 +89,7 @@ class NotificationsPlugin(
           setContentText(getString(R.string.alarm_notify_text))
           setSmallIcon(R.drawable.stat_notify_alarm)
           setWhen(0)
-          priority = NotificationCompat.PRIORITY_HIGH
+          priority = NotificationCompat.PRIORITY_MAX
           setCategory(NotificationCompat.CATEGORY_ALARM)
           setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
           setLocalOnly(false)
@@ -119,7 +113,9 @@ class NotificationsPlugin(
           setVibrate(longArrayOf(0))
         }
 
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && !nm.canUseFullScreenIntent()) {
+    val canUseFullScreenIntent =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE || nm.canUseFullScreenIntent()
+    if (!canUseFullScreenIntent) {
       logger.warning { "canUseFullScreenIntent is false for alarm ${alarm.id}! System will deny full screen intent." }
     }
 
@@ -129,6 +125,15 @@ class NotificationsPlugin(
     } else {
       logger.debug { "nm.notify() for ${alarm.id}" }
       nm.notify(index + OFFSET, notification)
+    }
+
+    if (launchActivity && canUseFullScreenIntent) {
+      try {
+        logger.debug { "Sending full-screen PendingIntent for alarm ${alarm.id}" }
+        pendingNotify.send()
+      } catch (e: PendingIntent.CanceledException) {
+        logger.error(e) { "Unable to launch full-screen activity for alarm ${alarm.id}" }
+      }
     }
   }
 

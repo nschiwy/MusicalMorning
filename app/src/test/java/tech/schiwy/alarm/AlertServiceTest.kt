@@ -129,9 +129,25 @@ class AlertServiceTest {
 
     // order
     verify(ordering = Ordering.ORDERED) {
-      notificationsPlugin.show(match { it.id == 1 }, 0, true)
-      notificationsPlugin.show(match { it.id == 1 }, 0, false)
-      notificationsPlugin.show(match { it.id == 2 }, 1, false)
+      notificationsPlugin.show(match { it.id == 1 }, 0, true, true)
+      notificationsPlugin.show(match { it.id == 1 }, 0, false, false)
+      notificationsPlugin.show(match { it.id == 2 }, 1, false, true)
+    }
+  }
+
+  @Test
+  fun `alarm screen wake lock is held until the last alarm ends`() {
+    alertService.run {
+      onStartCommand(Event.AlarmEvent(1))
+      onStartCommand(Event.AlarmEvent(2))
+      onStartCommand(Event.DismissEvent(1))
+
+      verify(exactly = 1) { wakelocks.acquireAlarmScreenWakeLock() }
+      verify(exactly = 0) { wakelocks.releaseAlarmScreenWakeLock() }
+
+      onStartCommand(Event.DismissEvent(2))
+
+      verify(exactly = 1) { wakelocks.releaseAlarmScreenWakeLock() }
     }
   }
 
@@ -145,11 +161,11 @@ class AlertServiceTest {
 
     // order
     verify(ordering = Ordering.ORDERED) {
-      notificationsPlugin.show(match { it.id == 1 }, 0, true)
-      notificationsPlugin.show(match { it.id == 1 }, 0, false)
-      notificationsPlugin.show(match { it.id == 2 }, 1, false)
+      notificationsPlugin.show(match { it.id == 1 }, 0, true, true)
+      notificationsPlugin.show(match { it.id == 1 }, 0, false, false)
+      notificationsPlugin.show(match { it.id == 2 }, 1, false, true)
 
-      notificationsPlugin.show(match { it.id == 2 }, 0, false)
+      notificationsPlugin.show(match { it.id == 2 }, 0, false, false)
       notificationsPlugin.cancel(1)
     }
   }
@@ -165,11 +181,11 @@ class AlertServiceTest {
 
     // order
     verify(ordering = Ordering.ORDERED) {
-      notificationsPlugin.show(match { it.id == 1 }, 0, true)
-      notificationsPlugin.show(match { it.id == 1 }, 0, false)
-      notificationsPlugin.show(match { it.id == 2 }, 1, false)
+      notificationsPlugin.show(match { it.id == 1 }, 0, true, true)
+      notificationsPlugin.show(match { it.id == 1 }, 0, false, false)
+      notificationsPlugin.show(match { it.id == 2 }, 1, false, true)
 
-      notificationsPlugin.show(match { it.id == 2 }, 0, false)
+      notificationsPlugin.show(match { it.id == 2 }, 0, false, false)
       notificationsPlugin.cancel(1)
 
       plugin.disposables.values.forEach { assertThat(it.isDisposed).isTrue() }
@@ -199,18 +215,18 @@ class AlertServiceTest {
     // order
     verify(ordering = Ordering.ORDERED) {
       // two alarms
-      notificationsPlugin.show(match { it.id == 1 }, 0, true)
-      notificationsPlugin.show(match { it.id == 1 }, 0, false)
-      notificationsPlugin.show(match { it.id == 2 }, 1, false)
+      notificationsPlugin.show(match { it.id == 1 }, 0, true, true)
+      notificationsPlugin.show(match { it.id == 1 }, 0, false, false)
+      notificationsPlugin.show(match { it.id == 2 }, 1, false, true)
 
       // second dismissed
-      notificationsPlugin.show(match { it.id == 1 }, 0, false)
+      notificationsPlugin.show(match { it.id == 1 }, 0, false, false)
       notificationsPlugin.cancel(1)
 
       // two more
-      notificationsPlugin.show(match { it.id == 1 }, 0, false)
-      notificationsPlugin.show(match { it.id == 2 }, 1, false)
-      notificationsPlugin.show(match { it.id == 3 }, 2, false)
+      notificationsPlugin.show(match { it.id == 1 }, 0, false, false)
+      notificationsPlugin.show(match { it.id == 2 }, 1, false, true)
+      notificationsPlugin.show(match { it.id == 3 }, 2, false, true)
 
       // last dismissed
       notificationsPlugin.cancel(2)

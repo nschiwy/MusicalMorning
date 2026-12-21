@@ -4,4 +4,8 @@ interface Wakelocks {
   fun acquireServiceLock()
 
   fun releaseServiceLock()
+
+  fun acquireAlarmScreenWakeLock()
+
+  fun releaseAlarmScreenWakeLock()
 }
