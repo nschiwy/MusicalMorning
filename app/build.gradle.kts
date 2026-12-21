@@ -168,7 +168,7 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-rx2:$coroutinesVersion")
   implementation("com.google.android.material:material:1.14.0")
-  implementation("com.google.android.gms:play-services-wearable:18.2.0")
+  implementation("com.google.android.gms:play-services-wearable:20.0.1")
   implementation("org.slf4j:slf4j-api:1.7.36")
   implementation("com.github.tony19:logback-android:2.0.1")
   implementation("androidx.multidex:multidex:2.0.1")

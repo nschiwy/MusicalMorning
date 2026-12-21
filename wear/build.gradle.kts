@@ -47,7 +47,7 @@ dependencies {
   implementation("androidx.wear.compose:compose-foundation:$wearComposeVersion")
   implementation("androidx.wear.compose:compose-navigation:$wearComposeVersion")
   implementation("androidx.wear:wear:1.3.0")
-  implementation("com.google.android.gms:play-services-wearable:18.2.0")
+  implementation("com.google.android.gms:play-services-wearable:20.0.1")
 
   implementation("androidx.activity:activity-compose:1.8.2")
   implementation("androidx.compose.ui:ui:1.6.2")
