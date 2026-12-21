@@ -79,13 +79,13 @@ val acraEmail =
 
 @Suppress("UnstableApiUsage")
 android {
-  compileSdk = 35
+  compileSdk = 37
   defaultConfig {
-    versionCode = 31620
-    versionName = "4.3.0"
+    versionCode = 31624
+    versionName = "4.3.2"
     applicationId = "tech.schiwy.alarm"
-    minSdk = 21
-    targetSdk = 35
+    minSdk = 23
+    targetSdk = 37
     testApplicationId = "tech.schiwy.alarm.test"
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -134,40 +134,40 @@ android {
   useLibrary("android.test.mock")
 
   compileOptions {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
   }
   testOptions { unitTests.isReturnDefaultValues = true }
 }
 
 kotlin {
   compilerOptions {
+    jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     freeCompilerArgs.addAll("-opt-in=kotlin.RequiresOptIn", "-opt-in=kotlin.Experimental")
   }
 }
 
 dependencies {
-  val coroutinesVersion = "1.7.3"
+  val coroutinesVersion = "1.11.0"
   val serializationVersion = "1.6.2"
   implementation("ch.acra:acra-mail:5.12.0")
   implementation("com.melnykov:floatingactionbutton:1.3.0")
   implementation("io.reactivex.rxjava2:rxjava:2.2.21")
   implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
-  implementation("org.jetbrains.kotlinx:kotlinx-coroutines-rx2:1.7.3")
   implementation("io.insert-koin:koin-android:3.5.3")
-  implementation("androidx.fragment:fragment:1.6.2")
-  implementation("androidx.activity:activity-ktx:1.8.2")
-  implementation("androidx.media:media:1.7.0")
+  implementation("androidx.core:core-ktx:1.19.1")
+  implementation("androidx.fragment:fragment-ktx:1.9.1")
+  implementation("androidx.activity:activity-ktx:1.13.0")
+  implementation("androidx.media:media:1.8.0")
   // TODO remove this when we don't use it anymore
   implementation("androidx.preference:preference:1.2.1")
-  // resolves duplicate class caused by androidx.preference:preference:1.2.0
-  implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2")
-  // implementation("androidx.lifecycle:lifecycle-viewmodel:2.5.1")
+  implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.1")
+  implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.11.1")
 
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-rx2:$coroutinesVersion")
-  implementation("com.google.android.material:material:1.8.0")
+  implementation("com.google.android.material:material:1.14.0")
   implementation("com.google.android.gms:play-services-wearable:18.2.0")
   implementation("org.slf4j:slf4j-api:1.7.36")
   implementation("com.github.tony19:logback-android:2.0.1")
