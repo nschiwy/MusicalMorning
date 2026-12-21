@@ -83,6 +83,7 @@ class AlarmAlertFullScreen : FragmentActivity() {
     mAlarm = alarmsManager.getAlarm(id)
 
     turnScreenOn()
+    acquireScreenWakeLock()
     updateLayout()
 
     // Register to get the alarm killed/snooze/dismiss intent.

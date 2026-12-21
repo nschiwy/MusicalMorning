@@ -225,7 +225,7 @@ class AlarmDetailsFragment : Fragment() {
               .theme
               .resolveColor(
                   if (valid) android.R.attr.colorForeground
-                  else com.google.android.material.R.attr.colorError))
+                  else androidx.appcompat.R.attr.colorError))
     }
   }
 

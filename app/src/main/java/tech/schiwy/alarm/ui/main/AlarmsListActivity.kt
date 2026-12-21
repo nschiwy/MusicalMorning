@@ -32,6 +32,7 @@ import android.view.MenuItem
 import android.view.View
 import android.view.WindowManager
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.commit
@@ -60,11 +61,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.rx2.awaitFirst
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.protobuf.ProtoBuf
+import kotlinx.serialization.serializer
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /** This activity displays a list of alarms and optionally a details fragment. */
-class AlarmsListActivity() : AppCompatActivity() {
+class AlarmsListActivity : AppCompatActivity() {
   private val mActionBarHandler: ActionBarHandler by lazy {
     ActionBarHandler(this, viewModel, backPresses)
   }
@@ -77,10 +79,10 @@ class AlarmsListActivity() : AppCompatActivity() {
   private val backPresses: BackPresses by inject()
   private val dynamicThemeHandler: DynamicThemeHandler by inject()
 
-  override fun onNewIntent(intent: Intent?) {
+  override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
-    logger.debug { "new $intent, ${intent?.extras}" }
-    if (intent?.getStringExtra("reason") == SettingsFragment.themeChangeReason) {
+    logger.debug { "new $intent, ${intent.extras}" }
+    if (intent.getStringExtra("reason") == SettingsFragment.themeChangeReason) {
       finish()
       startActivity(
           Intent(this, AlarmsListActivity::class.java).apply {
@@ -123,11 +125,18 @@ class AlarmsListActivity() : AppCompatActivity() {
     }
 
     backPresses.onBackPressed(lifecycle) { finish() }
+    onBackPressedDispatcher.addCallback(
+        this,
+        object : OnBackPressedCallback(true) {
+          override fun handleOnBackPressed() {
+            backPresses.backPressed("AlarmsListActivity.onBackPressed")
+          }
+        })
+    configureTransactions()
   }
 
   override fun onStart() {
     super.onStart()
-    configureTransactions()
     configureSnackbar()
   }
 
@@ -191,17 +200,13 @@ class AlarmsListActivity() : AppCompatActivity() {
     return mActionBarHandler.onOptionsItemSelected(item)
   }
 
-  override fun onBackPressed() {
-    backPresses.backPressed("AlarmsListActivity.onBackPressed")
-  }
-
   private fun configureTransactions() {
     viewModel
         .editing()
         .onEach { edited ->
           when {
             isDestroyed -> return@onEach
-            edited != null -> showDetails(edited)
+            edited != null -> showDetails()
             else -> showList()
           }
         }
@@ -226,16 +231,19 @@ class AlarmsListActivity() : AppCompatActivity() {
               allowEnterTransitionOverlap = true
             })
         details?.exitTransition = Fade()
-        details?.rowHolder?.run {
-          addSharedElement(digitalClock, "clock${details.editedAlarmId}")
-          addSharedElement(container, "onOff${details.editedAlarmId}")
-          addSharedElement(detailsButton, "detailsButton${details.editedAlarmId}")
+        val editedId = details?.editedAlarmId
+        if (editedId != null && editedId != -1) {
+          details.rowHolder.run {
+            addSharedElement(digitalClock, "clock$editedId")
+            addSharedElement(container, "onOff$editedId")
+            addSharedElement(detailsButton, "detailsButton$editedId")
+          }
         }
       }
     }
   }
 
-  private fun showDetails(edited: EditedAlarm) {
+  private fun showDetails() {
     val currentFragment = supportFragmentManager.findFragmentById(R.id.main_fragment_container)
     if (currentFragment is AlarmDetailsFragment) {
       logger.trace { "skipping fragment transition, because already showing $currentFragment" }
@@ -272,11 +280,11 @@ class AlarmsListActivity() : AppCompatActivity() {
 
   /** restores an [EditedAlarm] from SavedInstanceState. Counterpart of [EditedAlarm.writeInto]. */
   @OptIn(ExperimentalSerializationApi::class)
-  private fun editedAlarmFromSavedInstanceState(savedInstanceState: Bundle): EditedAlarm? {
-    return if (savedInstanceState.getBoolean("isEdited")) {
+  private fun editedAlarmFromSavedInstanceState(savedInstanceState: Bundle?): EditedAlarm? {
+    return if (savedInstanceState?.getBoolean("isEdited") == true) {
       val restored =
-          ProtoBuf.decodeFromByteArray(
-              AlarmValue.serializer(), savedInstanceState.getByteArray("edited") ?: ByteArray(0))
+          ProtoBuf.decodeFromByteArray<AlarmValue>(
+              serializer<AlarmValue>(), savedInstanceState.getByteArray("edited") ?: ByteArray(0))
       EditedAlarm(savedInstanceState.getBoolean("isNew"), restored)
     } else {
       null
@@ -292,7 +300,7 @@ class AlarmsListActivity() : AppCompatActivity() {
     outState?.run {
       putBoolean("isNew", isNew)
       putBoolean("isEdited", true)
-      putByteArray("edited", ProtoBuf.encodeToByteArray(AlarmValue.serializer(), value))
+      putByteArray("edited", ProtoBuf.encodeToByteArray(serializer<AlarmValue>(), value))
       logger.trace { "Saved state $toWrite" }
     }
   }

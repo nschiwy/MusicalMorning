@@ -167,7 +167,7 @@ class AlarmsListFragment : Fragment() {
     configureBottomDrawer(view)
 
     logger.trace { "onCreateView() { postponeEnterTransition() }" }
-    postponeEnterTransition()
+    postponeEnterTransition(500, java.util.concurrent.TimeUnit.MILLISECONDS)
     view.doOnPreDraw {
       logger.trace { "onCreateView() { doOnPreDraw { startPostponedEnterTransition() } }" }
       startPostponedEnterTransition()
