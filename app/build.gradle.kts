@@ -163,7 +163,7 @@ dependencies {
   implementation("io.reactivex.rxjava2:rxjava:2.2.21")
   implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
   implementation("io.insert-koin:koin-android:3.5.6")
-  implementation("androidx.core:core-ktx:1.19.1")
+  implementation("androidx.core:core-ktx:1.20.0")
   implementation("androidx.fragment:fragment-ktx:1.9.2")
   implementation("androidx.activity:activity-ktx:1.13.1")
   implementation("androidx.media:media:1.8.0")
