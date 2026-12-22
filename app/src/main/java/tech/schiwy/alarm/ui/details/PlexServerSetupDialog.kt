@@ -140,6 +140,7 @@ object PlexServerSetupDialog {
 
     var discoveredServers = listOf<PlexServerResource>()
     var fetchedPlaylists = listOf<PlexPlaylist>()
+    var selectedServerPosition: Int? = null
 
     val cachedTitlesString = prefs.plexCachedPlaylists.value
     val lastPlaylistName = prefs.plexLastPlaylist.value
@@ -293,6 +294,31 @@ object PlexServerSetupDialog {
       }
     }
 
+    fun showDiscoveredServers(servers: List<PlexServerResource>, accountToken: String) {
+      discoveredServers = servers
+      selectedServerPosition = null
+      serverSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+        override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+          if (selectedServerPosition == position) return
+          val server = discoveredServers.getOrNull(position) ?: return
+          selectedServerPosition = position
+          val targetToken = server.accessToken.ifEmpty { accountToken }
+          val connections = server.connections.ifEmpty { listOf(server.publicAddress) }
+          loadPlaylistsForServer(connections, targetToken, server.name)
+        }
+
+        override fun onNothingSelected(parent: AdapterView<*>?) {}
+      }
+
+      serverSpinner.adapter =
+          ArrayAdapter(context, android.R.layout.simple_spinner_item, servers.map { it.name }).apply {
+            setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+          }
+      serverLabel.visibility = View.VISIBLE
+      serverSpinner.visibility = View.VISIBLE
+      serverSpinner.setSelection(0)
+    }
+
     plexTvSignInBtn.setOnClickListener {
       statusText.text = "Creating plex.tv sign-in PIN..."
       statusText.setTextColor(Color.GRAY)
@@ -335,25 +361,8 @@ object PlexServerSetupDialog {
                         withContext(Dispatchers.Main) {
                           serversResult.fold(
                               onSuccess = { servers ->
-                                discoveredServers = servers
                                 if (servers.isNotEmpty()) {
-                                  val serverNames = servers.map { it.name }
-                                  val serverAdapter = ArrayAdapter(
-                                      context,
-                                      android.R.layout.simple_spinner_item,
-                                      serverNames
-                                  ).apply {
-                                    setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                                  }
-                                  serverSpinner.adapter = serverAdapter
-                                  serverLabel.visibility = View.VISIBLE
-                                  serverSpinner.visibility = View.VISIBLE
-
-                                  val firstServer = servers.first()
-                                  val targetToken = firstServer.accessToken.ifEmpty { acquiredToken }
-                                  val connList = if (firstServer.connections.isNotEmpty()) firstServer.connections else listOf(firstServer.publicAddress)
-
-                                  loadPlaylistsForServer(connList, targetToken, firstServer.name)
+                                  showDiscoveredServers(servers, acquiredToken)
                                 }
                               },
                               onFailure = { err ->
@@ -427,35 +436,8 @@ object PlexServerSetupDialog {
           withContext(Dispatchers.Main) {
             serversResult.fold(
                 onSuccess = { servers ->
-                  discoveredServers = servers
                   if (servers.isNotEmpty()) {
-                    val serverNames = servers.map { it.name }
-                    val serverAdapter = ArrayAdapter(
-                        context,
-                        android.R.layout.simple_spinner_item,
-                        serverNames
-                    ).apply {
-                      setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-                    }
-                    serverSpinner.adapter = serverAdapter
-                    serverLabel.visibility = View.VISIBLE
-                    serverSpinner.visibility = View.VISIBLE
-
-                    serverSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                      override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
-                        val selectedServer = discoveredServers[position]
-                        val targetToken = selectedServer.accessToken.ifEmpty { token }
-                        val connList = if (selectedServer.connections.isNotEmpty()) selectedServer.connections else listOf(selectedServer.publicAddress)
-                        loadPlaylistsForServer(connList, targetToken, selectedServer.name)
-                      }
-
-                      override fun onNothingSelected(parent: AdapterView<*>?) {}
-                    }
-
-                    val firstServer = servers.first()
-                    val targetToken = firstServer.accessToken.ifEmpty { token }
-                    val connList = if (firstServer.connections.isNotEmpty()) firstServer.connections else listOf(firstServer.publicAddress)
-                    loadPlaylistsForServer(connList, targetToken, firstServer.name)
+                    showDiscoveredServers(servers, token)
                   } else {
                     statusText.text = "No Plex servers found on this account."
                     statusText.setTextColor(Color.RED)
