@@ -25,13 +25,19 @@ tasks.register("jacocoTestReport", JacocoReport::class.java) {
           "**/Manifest*.*",
           "**/*Test*.*",
           "android/**/*.*",
-          "**/*\$\$serializer.class",
+          "**/*" + '$' + '$' + "serializer.class",
       )
 
   val developDebug = "developDebug"
 
   sourceDirectories.setFrom(
-      files(listOf("$projectDir/src/main/java", "$projectDir/src/main/kotlin")))
+      files(
+          listOf(
+              "$projectDir/src/main/java",
+              "$projectDir/src/main/kotlin",
+          ),
+      ),
+  )
 
   classDirectories.setFrom(
       files(
@@ -42,7 +48,9 @@ tasks.register("jacocoTestReport", JacocoReport::class.java) {
               fileTree(layout.buildDirectory.dir("tmp/kotlin-classes/$developDebug")) {
                 exclude(fileFilter)
               },
-          )))
+          ),
+      ),
+  )
 
   // execution data from both unit and instrumentation tests
   executionData.setFrom(
@@ -53,7 +61,8 @@ tasks.register("jacocoTestReport", JacocoReport::class.java) {
             // instrumentation tests
             "outputs/code_coverage/${developDebug}AndroidTest/connected/**/*.ec",
         )
-      })
+      },
+  )
 
   // dependsOn("test${"developDebug".capitalize()}UnitTest")
   // dependsOn("connected${"developDebug".capitalize()}AndroidTest")
@@ -77,7 +86,6 @@ val acraEmail =
         ?.substringAfter("=")
         ?: System.getenv()["ACRA_EMAIL"] ?: ""
 
-@Suppress("UnstableApiUsage")
 android {
   compileSdk = 37
   defaultConfig {
@@ -149,15 +157,15 @@ kotlin {
 
 dependencies {
   val coroutinesVersion = "1.11.0"
-  val serializationVersion = "1.6.2"
-  implementation("ch.acra:acra-mail:5.12.0")
+  val serializationVersion = "1.9.0"
+  implementation("ch.acra:acra-mail:5.13.1")
   implementation("com.melnykov:floatingactionbutton:1.3.0")
   implementation("io.reactivex.rxjava2:rxjava:2.2.21")
   implementation("io.reactivex.rxjava2:rxandroid:2.1.1")
-  implementation("io.insert-koin:koin-android:3.5.3")
+  implementation("io.insert-koin:koin-android:3.5.6")
   implementation("androidx.core:core-ktx:1.19.1")
-  implementation("androidx.fragment:fragment-ktx:1.9.1")
-  implementation("androidx.activity:activity-ktx:1.13.0")
+  implementation("androidx.fragment:fragment-ktx:1.9.2")
+  implementation("androidx.activity:activity-ktx:1.13.1")
   implementation("androidx.media:media:1.8.0")
   // TODO remove this when we don't use it anymore
   implementation("androidx.preference:preference:1.2.1")
@@ -168,9 +176,9 @@ dependencies {
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:$coroutinesVersion")
   implementation("org.jetbrains.kotlinx:kotlinx-coroutines-rx2:$coroutinesVersion")
   implementation("com.google.android.material:material:1.14.0")
-  implementation("com.google.android.gms:play-services-wearable:18.2.0")
-  implementation("org.slf4j:slf4j-api:1.7.36")
-  implementation("com.github.tony19:logback-android:2.0.1")
+  implementation("com.google.android.gms:play-services-wearable:20.0.1")
+  implementation("org.slf4j:slf4j-api:2.0.20")
+  implementation("com.github.tony19:logback-android:3.0.0")
   implementation("androidx.multidex:multidex:2.0.1")
   implementation("androidx.datastore:datastore:1.0.0")
   implementation("org.jetbrains.kotlinx:kotlinx-serialization-protobuf:$serializationVersion")
@@ -178,15 +186,15 @@ dependencies {
 
   testImplementation("net.wuerl.kotlin:assertj-core-kotlin:0.2.1")
   testImplementation("junit:junit:4.13.2")
-  testImplementation("io.mockk:mockk:1.13.17")
+  testImplementation("io.mockk:mockk:1.14.13")
   testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutinesVersion")
-  testImplementation("org.slf4j:slf4j-simple:2.0.17")
+  testImplementation("org.slf4j:slf4j-simple:2.0.20")
 
-  val androidxTest = "1.6.1"
+  val androidxTest = "1.7.0"
   androidTestImplementation("com.squareup.assertj:assertj-android:1.2.0")
-  androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+  androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
   androidTestImplementation("androidx.test:runner:$androidxTest")
   androidTestImplementation("androidx.test:rules:$androidxTest")
-  androidTestImplementation("androidx.test.ext:junit:1.2.1")
+  androidTestImplementation("androidx.test.ext:junit:1.3.0")
 }
 
