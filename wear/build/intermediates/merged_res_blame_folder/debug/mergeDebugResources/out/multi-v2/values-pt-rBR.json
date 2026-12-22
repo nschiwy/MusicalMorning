@@ -21,13 +21,13 @@
                     }
                 },
                 {
-                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/res/values-pt-rBR/values.xml",
+                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a5cc055d60a8b313a20c6c2e268b2fca/transformed/jetified-play-services-basement-18.9.0/res/values-pt-rBR/values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",
-                        "startOffsets": "199",
+                        "startOffsets": "222",
                         "endColumns": "140",
-                        "endOffsets": "339"
+                        "endOffsets": "362"
                     },
                     "to": {
                         "startLines": "19",

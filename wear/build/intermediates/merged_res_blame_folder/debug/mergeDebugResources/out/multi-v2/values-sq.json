@@ -4,13 +4,13 @@
             "outputFile": "tech.schiwy.alarm.wear-mergeDebugResources-55:/values-sq/values-sq.xml",
             "map": [
                 {
-                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/res/values-sq/values.xml",
+                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a5cc055d60a8b313a20c6c2e268b2fca/transformed/jetified-play-services-basement-18.9.0/res/values-sq/values.xml",
                     "from": {
                         "startLines": "4",
                         "startColumns": "0",
-                        "startOffsets": "195",
+                        "startOffsets": "218",
                         "endColumns": "124",
-                        "endOffsets": "319"
+                        "endOffsets": "342"
                     },
                     "to": {
                         "startLines": "19",

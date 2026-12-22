@@ -23,6 +23,23 @@
                     }
                 },
                 {
+                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a5cc055d60a8b313a20c6c2e268b2fca/transformed/jetified-play-services-basement-18.9.0/res/values/values.xml",
+                    "from": {
+                        "startLines": "4,7",
+                        "startColumns": "0,0",
+                        "startOffsets": "266,429",
+                        "endColumns": "63,166",
+                        "endOffsets": "329,595"
+                    },
+                    "to": {
+                        "startLines": "181,203",
+                        "startColumns": "4,4",
+                        "startOffsets": "11689,13689",
+                        "endColumns": "67,166",
+                        "endOffsets": "11752,13851"
+                    }
+                },
+                {
                     "source": "/home/nick/.gradle/caches/9.6.0/transforms/5a2a40dc9f9f610cd9c03ffb047cb223/transformed/jetified-foundation-release/res/values/values.xml",
                     "from": {
                         "startLines": "2,3",
@@ -236,23 +253,6 @@
                         "startOffsets": "11304",
                         "endColumns": "42",
                         "endOffsets": "11342"
-                    }
-                },
-                {
-                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/res/values/values.xml",
-                    "from": {
-                        "startLines": "4,7",
-                        "startColumns": "0,0",
-                        "startOffsets": "243,406",
-                        "endColumns": "63,166",
-                        "endOffsets": "306,572"
-                    },
-                    "to": {
-                        "startLines": "181,203",
-                        "startColumns": "4,4",
-                        "startOffsets": "11689,13689",
-                        "endColumns": "67,166",
-                        "endOffsets": "11752,13851"
                     }
                 },
                 {

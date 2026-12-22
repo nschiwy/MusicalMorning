@@ -21,6 +21,23 @@
                     }
                 },
                 {
+                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a5cc055d60a8b313a20c6c2e268b2fca/transformed/jetified-play-services-basement-18.9.0/res/values-nl/values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "218",
+                        "endColumns": "138",
+                        "endOffsets": "356"
+                    },
+                    "to": {
+                        "startLines": "19",
+                        "startColumns": "4",
+                        "startOffsets": "2035",
+                        "endColumns": "142",
+                        "endOffsets": "2173"
+                    }
+                },
+                {
                     "source": "/home/nick/.gradle/caches/9.6.0/transforms/5a2a40dc9f9f610cd9c03ffb047cb223/transformed/jetified-foundation-release/res/values-nl/values-nl.xml",
                     "from": {
                         "startLines": "2,3",
@@ -35,23 +52,6 @@
                         "startOffsets": "5029,5115",
                         "endColumns": "85,85",
                         "endOffsets": "5110,5196"
-                    }
-                },
-                {
-                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/res/values-nl/values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "138",
-                        "endOffsets": "333"
-                    },
-                    "to": {
-                        "startLines": "19",
-                        "startColumns": "4",
-                        "startOffsets": "2035",
-                        "endColumns": "142",
-                        "endOffsets": "2173"
                     }
                 },
                 {

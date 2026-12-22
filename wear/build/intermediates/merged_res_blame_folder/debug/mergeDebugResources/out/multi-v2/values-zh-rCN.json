@@ -38,23 +38,6 @@
                     }
                 },
                 {
-                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a0dd8d509d7608e6f38c22e10187fc5b/transformed/jetified-play-services-basement-18.4.0/res/values-zh-rCN/values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "199",
-                        "endColumns": "94",
-                        "endOffsets": "293"
-                    },
-                    "to": {
-                        "startLines": "19",
-                        "startColumns": "4",
-                        "startOffsets": "1784",
-                        "endColumns": "98",
-                        "endOffsets": "1878"
-                    }
-                },
-                {
                     "source": "/home/nick/.gradle/caches/9.6.0/transforms/5c3d54b6a0c3a3bedd2124d0d97e30d3/transformed/core-1.12.0/res/values-zh-rCN/values-zh-rCN.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
@@ -86,6 +69,23 @@
                         "startOffsets": "4318,4399",
                         "endColumns": "80,76",
                         "endOffsets": "4394,4471"
+                    }
+                },
+                {
+                    "source": "/home/nick/.gradle/caches/9.6.0/transforms/a5cc055d60a8b313a20c6c2e268b2fca/transformed/jetified-play-services-basement-18.9.0/res/values-zh-rCN/values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "222",
+                        "endColumns": "94",
+                        "endOffsets": "316"
+                    },
+                    "to": {
+                        "startLines": "19",
+                        "startColumns": "4",
+                        "startOffsets": "1784",
+                        "endColumns": "98",
+                        "endOffsets": "1878"
                     }
                 },
                 {
