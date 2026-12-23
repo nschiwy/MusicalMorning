@@ -40,7 +40,6 @@
     <string name="prealarm_off_summary">La prealarma está apagada</string>
     <string name="menu_share">Compartir</string>
     <string name="menu_bugreport">Enviar un informe de error</string>
-    <string name="dialog_say_thanks_review_button">Valorar la aplicación</string>
     <string name="dialog_bugreport_hint">Describa su queja aquí</string>
     <string name="longclick_dismiss_title">Descartar con click largo</string>
     <string name="longclick_dismiss_summary">Manten el botón descartar presionado para descartar la alarma</string>
@@ -116,12 +115,6 @@ A menudo recibimos tales quejas, y generalmente resulta que un tiempo después d
 
        \n\n<font color="#FF0000">Si probaste todos los métodos anteriores, pero nada ayuda</font>, escríbanos un mensaje en el siguiente campo. Haremos todo lo posible para ayudarlo.
    </string>
-    <string name="dialog_say_thanks_title">Para agradecer</string>
-    <string name="dialog_say_thanks_review_message">¡Gracias por tomarse el tiempo de agradecernos! "Simple Alarm Clock" es un proyecto de código abierto sin fines de lucro.
-Nunca utilizaremos publicidad ni recopilaremos datos de usuarios con fines de lucro. Sin embargo, estaremos felices si aprecia nuestro trabajo. Una de las mejores maneras de hacer esto es escribir una crítica positiva. También puede hacernos una pregunta o enviar una solicitud para la implementación de una nueva función.</string>
-    <string name="dialog_say_thanks_premium_text">Si realmente te gusta nuestra aplicación, puedes considerar comprar una versión premium. Suena genial, ¿verdad? :)</string>
-    <string name="dialog_say_thanks_premium_text_as_button"><a href="https://play.google.com/store/apps/details?id=com.premium.alarm">Versión premium
-</a></string>
     <string name="notification_channel_high_prio">Gran ventana emergente con botones para posponer y descartar</string>
     <string name="notification_channel_default_prio">Notificación de una alarma pospuesta</string>
     <string name="notification_channel_low_prio">Notificación de alarma caducada</string>

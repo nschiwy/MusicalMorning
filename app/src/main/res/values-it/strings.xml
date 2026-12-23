@@ -38,7 +38,6 @@
     <string name="prealarm_off_summary">La pre-sveglia è disattivata</string>
     <string name="menu_share">Condividi</string>
     <string name="menu_bugreport">Segnala un bug</string>
-    <string name="dialog_say_thanks_review_button">Valuta l’applicazione</string>
     <string name="dialog_bugreport_hint">Descrivi le tue lamentele qui</string>
     <string name="longclick_dismiss_title">Clic prolungato per disattivare la sveglia</string>
     <string name="longclick_dismiss_summary">Tenere premuto il tasto "Spegni" per disattivare la sveglia</string>
@@ -108,11 +107,6 @@
 
        \n\n<font color="#FF0000">Se niente di tutto ciò ti ha aiutato</font>, per favore scrivici un messaggio nel form successivo. Faremo del nostro meglio per aiutarti.
    </string>
-    <string name="dialog_say_thanks_title">Invia un ringraziamento</string>
-    <string name="dialog_say_thanks_review_message">Grazie per aver dedicato del tempo a ringraziarci! "Simple Alarm Clock" è un progetto non profit open source. Non inseriremo mai pubblicità né raccoglieremo dati utente a scopo di lucro. Tuttavia, siamo estremamente felici se ti piace il nostro lavoro. Il modo migliore di valutare il nostro lavoro è scrivere una recensione positiva. Puoi anche porre una domanda o una richiesta di funzionalità.</string>
-    <string name="dialog_say_thanks_premium_text">Se ti piace davvero la nostra applicazione, puoi prendere in considerazione l’acquisto di una versione premium. Sembra fantastico, vero? :)</string>
-    <string name="dialog_say_thanks_premium_text_as_button"><a href="https://play.google.com/store/apps/details?id=com.premium.alarm">Versione premium
-</a></string>
     <string name="notification_channel_high_prio">Popup con pulsanti di spegnimento e rinvio</string>
     <string name="notification_channel_default_prio">Notifica di sveglia posticipata</string>
     <string name="notification_channel_low_prio">Notifica di sveglia scaduta</string>

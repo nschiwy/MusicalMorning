@@ -2,10 +2,8 @@ package tech.schiwy.alarm.ui.main
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.Looper
 import android.text.method.LinkMovementMethod
@@ -14,7 +12,6 @@ import android.view.Menu
 import android.view.MenuInflater
 import android.view.MenuItem
 import android.view.View
-import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.ActionBar
 import androidx.core.view.MenuItemCompat
@@ -103,7 +100,6 @@ class ActionBarHandler(
     when (item.itemId) {
       R.id.menu_item_settings ->
           activity.startActivity(Intent(activity, SettingsActivity::class.java))
-      R.id.menu_review -> showSayThanks()
       R.id.menu_bugreport -> showBugreport()
       R.id.set_alarm_menu_delete_alarm -> deleteAlarm()
       R.id.menu_about -> showAbout()
@@ -137,37 +133,6 @@ class ActionBarHandler(
           setPositiveButton(android.R.string.ok) { _, _ -> mainViewModel.deleteEdited() }
           setNegativeButton(android.R.string.cancel, null)
         }
-        .show()
-  }
-
-  private fun showSayThanks() {
-    val inflator = activity.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
-
-    val dialogView =
-        inflator.inflate(R.layout.dialog_say_thanks, null).apply {
-          findViewById<Button>(R.id.dialog_say_thanks_button_review).setOnClickListener {
-            val appId = BuildConfig.APPLICATION_ID
-            val uri = Uri.parse("market://details?id=$appId")
-            val fallback = Uri.parse("https://play.google.com/store/apps/details?id=$appId")
-            try {
-              activity.startActivity(Intent(Intent.ACTION_VIEW, uri))
-            } catch (anfe: ActivityNotFoundException) {
-              activity.startActivity(Intent(Intent.ACTION_VIEW, fallback))
-            }
-          }
-
-          findViewById<TextView>(R.id.dialog_say_thanks_text_as_button_donate_premium)
-              .movementMethod = LinkMovementMethod.getInstance()
-        }
-
-    AlertDialog.Builder(activity)
-        .apply {
-          setPositiveButton(android.R.string.ok) { _, _ -> }
-          setTitle(R.string.dialog_say_thanks_title)
-          setView(dialogView)
-          setCancelable(true)
-        }
-        .create()
         .show()
   }
 

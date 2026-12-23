@@ -40,7 +40,6 @@
     <string name="prealarm_off_summary">Forhåndsalarm er slått av</string>
     <string name="menu_share">Del</string>
     <string name="menu_bugreport">Send en feilrapport</string>
-    <string name="dialog_say_thanks_review_button">Vurder appen</string>
     <string name="dialog_bugreport_hint">Beskriv problemet her</string>
     <string name="longclick_dismiss_title">Lang-trykk for å slå av</string>
     <string name="longclick_dismiss_summary">Hold avslåingsknappen for å slå av alarmen</string>
@@ -105,7 +104,6 @@
     <string name="details_no_ringtone_picker">Ingen ringetonetilbyder funnet…</string>
     <string name="permissions_external_storage_text">Det ser ut til at %s ikke kan spilles, sannsynligvis fordi en tillatelse kreves. Hvis du vil kan du gi tillatelsen. Alternativt, velg en annen lyd. Denne beslutningen kan endres i Systeminnstillinger.</string>
     <string name="menu_about_title">Om</string>
-    <string name="dialog_say_thanks_title">Si takk</string>
     <string name="date">Dato</string>
     <string name="alert_permission_post_notifications_title">Tillatelse til å vise varsler</string>
     <string name="alert_permission_post_notifications_text">For å vise et popup-vindu når alarmen ringer, er det nødvendig med tillatelse til å vise varsler.</string>

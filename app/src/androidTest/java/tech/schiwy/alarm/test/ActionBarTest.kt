@@ -2,6 +2,7 @@ package tech.schiwy.alarm.test
 
 import androidx.test.espresso.Espresso.onView
 import androidx.test.espresso.action.ViewActions.click
+import androidx.test.espresso.assertion.ViewAssertions.doesNotExist
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -37,9 +38,8 @@ class ActionBarTest {
   }
 
   @Test
-  fun sayThanks() {
+  fun sayThanksButtonIsNotInOverflowMenu() {
     openActionBarOverflowOrOptionsMenu()
-    onView(withText("Say thanks")).perform(click())
-    onView(withText("OK")).perform(click())
+    onView(withText("Say thanks")).check(doesNotExist())
   }
 }

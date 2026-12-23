@@ -33,11 +33,6 @@
         app:showAsAction="never"
         android:title="@string/menu_bugreport" />
     <item
-        android:id="@+id/menu_review"
-        android:icon="@android:drawable/ic_menu_edit"
-        app:showAsAction="never"
-        android:title="@string/dialog_say_thanks_title" />
-    <item
         android:id="@+id/menu_share"
         app:actionProviderClass="androidx.appcompat.widget.ShareActionProvider"
         app:showAsAction="never"

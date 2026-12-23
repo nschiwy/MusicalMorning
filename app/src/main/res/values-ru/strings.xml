@@ -31,7 +31,6 @@
     <string name="prealarm_off_summary">Предварительный сигнал выключен</string>
     <string name="menu_share">Поделиться</string>
     <string name="menu_bugreport">Отчет об ошибке</string>
-    <string name="dialog_say_thanks_review_button">Оставить отзыв</string>
     <string name="dialog_bugreport_hint">Опишите проблему здесь</string>
     <string name="longclick_dismiss_title">Долгое нажатие</string>
     <string name="longclick_dismiss_summary">Держать кнопку "Отключить" чтобы выключить будильник</string>
@@ -103,10 +102,6 @@
 
        \n\n<font color="#FF0000">Если Вы перепробовали все вышеуказанные методы, но ничего не помогает</font>, пожалуйста напишите нам сообщение в следующем поле. Мы сделаем все возможное, чтобы Вам помочь.
    </string>
-    <string name="dialog_say_thanks_title">Поблагодарить</string>
-    <string name="dialog_say_thanks_review_message">Благодарим Вас, что уделили время для того, чтобы поблагодарить нас! “Простой будильник” - это некоммерческое приложение с открытым исходным кодом. Мы никогда не будем использовать рекламу или собирать данные пользователей с целью получения прибыли. Однако мы будем рады, если вы оцените нашу работу по достоинству. Один из лучших способов сделать это - написать позитивный отзыв. Вы также можете задать нам вопрос или прислать запрос на внедрение новой функции.</string>
-    <string name="dialog_say_thanks_premium_text">Если наше приложение Вам очень нравится, Вы можете рассмотреть возможность приобретения премиум-версии. Звучит отлично, не так ли? :)</string>
-    <string name="dialog_say_thanks_premium_text_as_button"><a href="https://play.google.com/store/apps/details?id=com.premium.alarm">Премиум версия</a></string>
     <string name="notification_channel_high_prio">Большое всплывающее окно с кнопками "выключить" и "отложить"</string>
     <string name="notification_channel_default_prio">Уведомление об отложенном будильнике</string>
     <string name="notification_channel_low_prio">Уведомление об истёкшем будильнике</string>

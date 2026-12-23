@@ -16,7 +16,6 @@
     <string name="prealarm_off_summary">Попередній сигнал вимкнен </string>
     <string name="menu_share">Поділитися</string>
     <string name="menu_bugreport">Звіт про помилку</string>
-    <string name="dialog_say_thanks_review_button">Залишити відгук</string>
     <string name="dialog_bugreport_hint">Опишіть проблему тут</string>
     <string name="longclick_dismiss_title">Довге натискання</string>
     <string name="longclick_dismiss_summary">Тримати кнопку "відключити" щоб відключити будильник</string>
@@ -88,10 +87,6 @@
 
        \n\n<font color="#FF0000">Якщо ви перепробували всі вище вказані методи, але нічого не допомогає</font>, будь ласка напишіть нам повідомлення у наступному полю. Ми зробимо усе можливе, щоб вам допомогти.
    </string>
-    <string name="dialog_say_thanks_title">Подякувати</string>
-    <string name="dialog_say_thanks_review_message">Дякую, що приділили час для того, щоб подякувати нам! “Простий будильник” - це некомерційна програма з відкритим початковим кодом. Ми ніколи не будемо використовувати рекламу, або збирати дані користувачів з метою отримання прибутку. Однак ми будемо раді, якщо ви оціните нашу роботу належним чином. Один з найкращих способів зробити це – написати позитивний відгук. Ви також можете поставити нам запитання або надіслати запит на впровадження нової функції.</string>
-    <string name="dialog_say_thanks_premium_text">Якщо наша програма Вам дуже подобається, Ви можете розглянути можливість придбання преміум-версії. Звучить чудово, чи не так? :)</string>
-    <string name="dialog_say_thanks_premium_text_as_button"><a href="https://play.google.com/store/apps/details?id=com.premium.alarm">преміум версія</a></string>
     <string name="notification_channel_high_prio">Велике спливаюче вікно з кнопками "вимкнути" і "відкласти"</string>
     <string name="notification_channel_default_prio">Повідомлення про відкладений будильник</string>
     <string name="notification_channel_low_prio">Сповіщення про будильник що минув</string>

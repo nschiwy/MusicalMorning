@@ -59,7 +59,6 @@
     <string name="prealarm_off_summary">预警已关闭</string>
     <string name="menu_share">分享</string>
     <string name="menu_bugreport">发送bug报告</string>
-    <string name="dialog_say_thanks_review_button">给App评分</string>
     <string name="dialog_bugreport_hint">描述你要投诉的问题</string>
     <string name="longclick_dismiss_title">长按取消</string>
     <string name="longclick_dismiss_summary">长按取消按钮来取消闹钟</string>
@@ -161,10 +160,6 @@
 
         \n\n<font color="#FF0000">如果以上都没有用</font>, 请在下方给我们留言, 我们会尽全力帮助您.
     </string>
-    <string name="dialog_say_thanks_title">感谢</string>
-    <string name="dialog_say_thanks_review_message">非常感谢您抽出宝贵时间表示感谢! 简单闹钟是一个开源的非盈利项目. 我们绝不会使用广告或收集用户数据来赚钱. 但是如果您喜欢我们的工作, 我们会非常高兴. 表达感谢的最佳方式之一是撰写正面评价. 您还可以提出问题或留下您的功能请求.</string>
-    <string name="dialog_say_thanks_premium_text">如果您真的喜欢该应用程序, 可以考虑升级到高级版! 高级版听起来就很棒, 不是吗?</string>
-    <string name="dialog_say_thanks_premium_text_as_button"><a href="https://play.google.com/store/apps/details?id=com.premium.alarm">购买高级版</a></string>
     <string name="notification_channel_high_prio">带有再响和取消按钮的大弹出窗口</string>
     <string name="notification_channel_default_prio">再响闹钟的通知</string>
     <string name="notification_channel_low_prio">过期的闹钟通知</string>
