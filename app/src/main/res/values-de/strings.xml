@@ -31,6 +31,11 @@
     <string name="prealarm_off_summary">Der Vorwecker ist ausgeschaltet</string>
     <string name="menu_share">Teilen</string>
     <string name="menu_bugreport">Fehlerbericht senden</string>
+    <string name="pause_alarm_dates">Pausenzeitraum</string>
+    <string name="set_pause_dates">Pause festlegen</string>
+    <string name="clear_pause_dates">Pause aufheben</string>
+    <string name="alarm_pause_scheduled">Pause beginnt am %1$s</string>
+    <string name="alarm_paused_until">Pausiert bis einschließlich %1$s</string>
     <string name="dialog_bugreport_hint">Bitte beschreiben Sie das Problem</string>
     <string name="longclick_dismiss_title">Lange drücken zum Ausschalten</string>
     <string name="longclick_dismiss_summary">Lange drücken, um den Wecker auszuschalten</string>

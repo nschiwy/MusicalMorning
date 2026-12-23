@@ -31,6 +31,11 @@
     <string name="prealarm_off_summary">Предварительный сигнал выключен</string>
     <string name="menu_share">Поделиться</string>
     <string name="menu_bugreport">Отчет об ошибке</string>
+    <string name="pause_alarm_dates">Даты приостановки</string>
+    <string name="set_pause_dates">Приостановить</string>
+    <string name="clear_pause_dates">Снять паузу</string>
+    <string name="alarm_pause_scheduled">Пауза начнется %1$s</string>
+    <string name="alarm_paused_until">Пауза до %1$s</string>
     <string name="dialog_bugreport_hint">Опишите проблему здесь</string>
     <string name="longclick_dismiss_title">Долгое нажатие</string>
     <string name="longclick_dismiss_summary">Держать кнопку "Отключить" чтобы выключить будильник</string>

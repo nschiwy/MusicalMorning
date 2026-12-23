@@ -59,6 +59,11 @@
     <string name="prealarm_off_summary">预警已关闭</string>
     <string name="menu_share">分享</string>
     <string name="menu_bugreport">发送bug报告</string>
+    <string name="pause_alarm_dates">暂停日期</string>
+    <string name="set_pause_dates">设置暂停</string>
+    <string name="clear_pause_dates">取消暂停</string>
+    <string name="alarm_pause_scheduled">暂停将于 %1$s 开始</string>
+    <string name="alarm_paused_until">暂停至 %1$s</string>
     <string name="dialog_bugreport_hint">描述你要投诉的问题</string>
     <string name="longclick_dismiss_title">长按取消</string>
     <string name="longclick_dismiss_summary">长按取消按钮来取消闹钟</string>

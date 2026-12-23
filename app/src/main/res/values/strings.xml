@@ -60,6 +60,11 @@
     <string name="prealarm_off_summary">Pre-alarm is switched off</string>
     <string name="menu_share">Share</string>
     <string name="menu_bugreport">Send a bugreport</string>
+    <string name="pause_alarm_dates">Pause dates</string>
+    <string name="set_pause_dates">Set pause</string>
+    <string name="clear_pause_dates">Clear pause</string>
+    <string name="alarm_pause_scheduled">Pause starts %1$s</string>
+    <string name="alarm_paused_until">Paused through %1$s</string>
     <string name="dialog_bugreport_hint">Describe your complaint here</string>
     <string name="longclick_dismiss_title">Longclick dismiss</string>
     <string name="longclick_dismiss_summary">Hold the dismiss button to dismiss the alarm</string>

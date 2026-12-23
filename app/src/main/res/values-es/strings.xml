@@ -40,6 +40,11 @@
     <string name="prealarm_off_summary">La prealarma está apagada</string>
     <string name="menu_share">Compartir</string>
     <string name="menu_bugreport">Enviar un informe de error</string>
+    <string name="pause_alarm_dates">Fechas de pausa</string>
+    <string name="set_pause_dates">Pausar</string>
+    <string name="clear_pause_dates">Cancelar pausa</string>
+    <string name="alarm_pause_scheduled">La pausa empieza el %1$s</string>
+    <string name="alarm_paused_until">En pausa hasta el %1$s</string>
     <string name="dialog_bugreport_hint">Describa su queja aquí</string>
     <string name="longclick_dismiss_title">Descartar con click largo</string>
     <string name="longclick_dismiss_summary">Manten el botón descartar presionado para descartar la alarma</string>

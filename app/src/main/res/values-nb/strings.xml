@@ -40,6 +40,11 @@
     <string name="prealarm_off_summary">Forhåndsalarm er slått av</string>
     <string name="menu_share">Del</string>
     <string name="menu_bugreport">Send en feilrapport</string>
+    <string name="pause_alarm_dates">Pauseperiode</string>
+    <string name="set_pause_dates">Sett på pause</string>
+    <string name="clear_pause_dates">Fjern pause</string>
+    <string name="alarm_pause_scheduled">Pause starter %1$s</string>
+    <string name="alarm_paused_until">Satt på pause til og med %1$s</string>
     <string name="dialog_bugreport_hint">Beskriv problemet her</string>
     <string name="longclick_dismiss_title">Lang-trykk for å slå av</string>
     <string name="longclick_dismiss_summary">Hold avslåingsknappen for å slå av alarmen</string>

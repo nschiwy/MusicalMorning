@@ -16,6 +16,11 @@
     <string name="prealarm_off_summary">Попередній сигнал вимкнен </string>
     <string name="menu_share">Поділитися</string>
     <string name="menu_bugreport">Звіт про помилку</string>
+    <string name="pause_alarm_dates">Дати паузи</string>
+    <string name="set_pause_dates">Призупинити</string>
+    <string name="clear_pause_dates">Скасувати паузу</string>
+    <string name="alarm_pause_scheduled">Пауза почнеться %1$s</string>
+    <string name="alarm_paused_until">Пауза до %1$s</string>
     <string name="dialog_bugreport_hint">Опишіть проблему тут</string>
     <string name="longclick_dismiss_title">Довге натискання</string>
     <string name="longclick_dismiss_summary">Тримати кнопку "відключити" щоб відключити будильник</string>

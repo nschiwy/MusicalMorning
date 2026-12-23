@@ -38,6 +38,11 @@
     <string name="prealarm_off_summary">La pre-sveglia è disattivata</string>
     <string name="menu_share">Condividi</string>
     <string name="menu_bugreport">Segnala un bug</string>
+    <string name="pause_alarm_dates">Date di pausa</string>
+    <string name="set_pause_dates">Imposta pausa</string>
+    <string name="clear_pause_dates">Annulla pausa</string>
+    <string name="alarm_pause_scheduled">La pausa inizia il %1$s</string>
+    <string name="alarm_paused_until">In pausa fino al %1$s</string>
     <string name="dialog_bugreport_hint">Descrivi le tue lamentele qui</string>
     <string name="longclick_dismiss_title">Clic prolungato per disattivare la sveglia</string>
     <string name="longclick_dismiss_summary">Tenere premuto il tasto "Spegni" per disattivare la sveglia</string>
